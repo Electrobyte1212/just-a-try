@@ -1,0 +1,84 @@
+  <!-- RESERVATION -->
+   <html>
+    <head> 
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> Rservation</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+
+ <body>
+  <section id="reservation" class="py-20">
+    <div class="max-w-4xl mx-auto px-6">
+
+      <div class="bg-white rounded-3xl shadow-2xl p-10">
+
+        <div class="text-center">
+          <h2 class="text-5xl font-bold">
+            Book A Table
+          </h2>
+
+          <p class="mt-4 text-gray-600">
+            Reserve your table online
+          </p>
+        </div>
+
+        <form class="grid md:grid-cols-2 gap-6 mt-10" action="" method="POST">
+           {% csrf_token %}
+          <input
+            type="text"
+            name="fullname"
+            placeholder="Full Name"
+            class="border p-4 rounded-xl outline-none focus:ring-2 focus:ring-orange-500"
+          />
+
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            class="border p-4 rounded-xl outline-none focus:ring-2 focus:ring-orange-500"
+          />
+
+          <input
+            type="date"
+            name="date"
+            class="border p-4 rounded-xl outline-none focus:ring-2 focus:ring-orange-500"
+          />
+
+          <input
+            type="time"
+            name="time"
+            class="border p-4 rounded-xl outline-none focus:ring-2 focus:ring-orange-500"
+          />
+
+          <input
+            type="number"
+            name="guests"
+            placeholder="Guests"
+            class="border p-4 rounded-xl outline-none focus:ring-2 focus:ring-orange-500"
+          />
+
+        
+          <textarea
+            name="special_request"
+            placeholder="Special Request"
+            rows="5"
+            class="md:col-span-2 border p-4 rounded-xl outline-none focus:ring-2 focus:ring-orange-500"
+          ></textarea>
+
+          <button type="submit"
+            class="md:col-span-2 bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-xl text-lg font-semibold transition"
+          >
+            Reserve Table
+          </button>
+         
+          
+  
+        </form>
+        <a href="{% url 'home' %}"><button class="md:col-span-4 bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-xl text-lg font-semibold transition">Home</button></a>
+      </div>
+    </div>
+  </section>
+  
+</body>
+  </html>

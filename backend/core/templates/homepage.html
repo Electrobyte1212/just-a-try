@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Luxury Bites</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .hero-bg {
+      background-image: linear-gradient(
+          rgba(0,0,0,0.7),
+          rgba(0,0,0,0.7)
+        ),
+        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- NAVBAR -->
+  <nav class="bg-black text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+      <div class="text-3xl font-bold text-orange-500">
+        Luxury Bites
+      </div>
+
+      <ul class="hidden md:flex gap-8 font-medium">
+        <li><a href="#home" class="hover:text-orange-400">Home</a></li>
+        <li><a href="#menu" class="hover:text-orange-400">Menu</a></li>
+        <li><a href="#about" class="hover:text-orange-400">About</a></li>
+        <li><a href="{% url 'reservation' %}" class="hover:text-orange-400">Reservation</a></li>
+        <li><a href="#contact" class="hover:text-orange-400">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-4">
+        <button class="hover:text-orange-400">
+          <a href="{% url 'cart'%}">
+          <i class="fa-solid fa-cart-shopping text-xl"></i>
+        </button>
+      </a>
+       <a href="{% url 'userlogin' %}">
+        <button class="bg-orange-500 px-5 py-2 rounded-lg hover:bg-orange-600 transition">
+          Login
+        </button>
+    </a>
+    <a href="{% url 'userlogin' %}">
+      <button class="bg-orange-500 px-5 py-2 rounded-lg hover:bg-orange-600 transition">
+        Logout
+      </button>
+  </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="hero-bg h-screen flex items-center">
+    <div class="max-w-7xl mx-auto px-6 text-white">
+
+      <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+        Taste The <span class="text-orange-500">Luxury</span>
+      </h1>
+
+      <p class="mt-6 text-lg md:text-xl max-w-2xl text-gray-300">
+        Experience premium dining with world-class chefs,
+        fresh ingredients, and unforgettable flavors.
+      </p>
+
+      <div class="mt-8 flex gap-4">
+        <a href="{% url 'order'%}">
+        <button class="bg-orange-500 hover:bg-orange-600 px-8 py-4 rounded-lg font-semibold transition">
+          Order Now
+        </button>
+      </a>
+        <a href='#menu'>
+        <button class="border border-white hover:bg-white hover:text-black px-8 py-4 rounded-lg font-semibold transition">
+          View Menu
+        </button>
+    </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="grid md:grid-cols-3 gap-10">
+
+        <div class="bg-gray-100 p-8 rounded-2xl shadow hover:shadow-2xl transition">
+          <i class="fa-solid fa-truck-fast text-4xl text-orange-500"></i>
+          <h2 class="text-2xl font-bold mt-4">Fast Delivery</h2>
+          <p class="text-gray-600 mt-3">
+            Super fast delivery system with real-time tracking support.
+          </p>
+        </div>
+
+        <div class="bg-gray-100 p-8 rounded-2xl shadow hover:shadow-2xl transition">
+          <i class="fa-solid fa-utensils text-4xl text-orange-500"></i>
+          <h2 class="text-2xl font-bold mt-4">Premium Food</h2>
+          <p class="text-gray-600 mt-3">
+            Fresh ingredients cooked by professional chefs every day.
+          </p>
+        </div>
+
+        <div class="bg-gray-100 p-8 rounded-2xl shadow hover:shadow-2xl transition">
+          <i class="fa-solid fa-star text-4xl text-orange-500"></i>
+          <h2 class="text-2xl font-bold mt-4">Top Rated</h2>
+          <p class="text-gray-600 mt-3">
+            Loved by thousands of customers around the world.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="py-20">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="text-center">
+        <h2 class="text-5xl font-bold">
+          Our Special Menu
+        </h2>
+
+        <p class="mt-4 text-gray-600">
+          Discover our most popular dishes
+        </p>
+      </div>
+
+      <!-- FILTER BUTTONS -->
+      <div class="flex flex-wrap justify-center gap-4 mt-10">
+        <button class="bg-orange-500 text-white px-5 py-2 rounded-lg">
+          All
+        </button>
+
+        <button class="bg-white shadow px-5 py-2 rounded-lg hover:bg-orange-500 hover:text-white transition">
+          Pizza
+        </button>
+
+        <button class="bg-white shadow px-5 py-2 rounded-lg hover:bg-orange-500 hover:text-white transition">
+          Burgers
+        </button>
+
+        <button class="bg-white shadow px-5 py-2 rounded-lg hover:bg-orange-500 hover:text-white transition">
+          Drinks
+        </button>
+
+        <button class="bg-white shadow px-5 py-2 rounded-lg hover:bg-orange-500 hover:text-white transition">
+          Desserts
+        </button>
+      </div>
+
+      <!-- MENU CARDS -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10 mt-14">
+
+        <!-- CARD -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:scale-105 transition duration-300">
+
+          <img
+            src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200&auto=format&fit=crop"
+            class="w-full h-64 object-cover"
+          />
+
+          <div class="p-6">
+            <div class="flex justify-between items-center">
+              <h3 class="text-2xl font-bold">
+                Italian Pizza
+              </h3>
+
+              <span class="text-orange-500 text-xl font-bold">
+                $18
+              </span>
+            </div>
+
+            <p class="text-gray-600 mt-3">
+              Delicious cheesy pizza with premium toppings.
+            </p>
+
+            <div class="mt-6 flex justify-between items-center">
+
+              <div class="text-yellow-500">
+                ★★★★★
+              </div>
+
+              <button class="bg-orange-500 text-white px-5 py-2 rounded-lg hover:bg-orange-600">
+                Add to Cart
+              </button>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:scale-105 transition duration-300">
+
+          <img
+            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1200&auto=format&fit=crop"
+            class="w-full h-64 object-cover"
+          />
+
+          <div class="p-6">
+            <div class="flex justify-between items-center">
+              <h3 class="text-2xl font-bold">
+                Beef Burger
+              </h3>
+
+              <span class="text-orange-500 text-xl font-bold">
+                $15
+              </span>
+            </div>
+
+            <p class="text-gray-600 mt-3">
+              Juicy burger with crispy fries and sauces.
+            </p>
+
+            <div class="mt-6 flex justify-between items-center">
+
+              <div class="text-yellow-500">
+                ★★★★★
+              </div>
+
+              <button class="bg-orange-500 text-white px-5 py-2 rounded-lg hover:bg-orange-600">
+                Add to Cart
+              </button>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:scale-105 transition duration-300">
+
+          <img
+            src="https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=1200&auto=format&fit=crop"
+            class="w-full h-64 object-cover"
+          />
+
+          <div class="p-6">
+            <div class="flex justify-between items-center">
+              <h3 class="text-2xl font-bold">
+                Fresh Drinks
+              </h3>
+
+              <span class="text-orange-500 text-xl font-bold">
+                $10
+              </span>
+            </div>
+
+            <p class="text-gray-600 mt-3">
+              Healthy and refreshing drinks made from fresh fruits.
+            </p>
+
+            <div class="mt-6 flex justify-between items-center">
+
+              <div class="text-yellow-500">
+                ★★★★★
+              </div>
+
+              <button class="bg-orange-500 text-white px-5 py-2 rounded-lg hover:bg-orange-600">
+                Add to Cart
+              </button>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+
+        <div>
+          <img
+            src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1200&auto=format&fit=crop"
+            class="rounded-3xl shadow-2xl"
+          />
+        </div>
+
+        <div>
+
+          <h2 class="text-5xl font-bold">
+            About Our Restaurant
+          </h2>
+
+          <p class="mt-6 text-gray-600 leading-8">
+            We provide world-class dining experiences with luxury interiors,
+            experienced chefs, and premium quality food. Our mission is to
+            make every meal unforgettable.
+          </p>
+
+          <div class="grid grid-cols-2 gap-6 mt-10">
+
+            <div class="bg-gray-100 p-6 rounded-xl">
+              <h3 class="text-4xl font-bold text-orange-500">
+                10+
+              </h3>
+              <p class="mt-2 text-gray-600">
+                Years Experience
+              </p>
+            </div>
+
+            <div class="bg-gray-100 p-6 rounded-xl">
+              <h3 class="text-4xl font-bold text-orange-500">
+                50k+
+              </h3>
+              <p class="mt-2 text-gray-600">
+                Happy Customers
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="py-20 bg-black text-white">
+    <div class="max-w-4xl mx-auto text-center px-6">
+
+      <h2 class="text-5xl font-bold">
+        Subscribe To Newsletter
+      </h2>
+
+      <p class="mt-4 text-gray-400">
+        Get updates about new dishes and special offers
+      </p>
+
+      <div class="flex flex-col md:flex-row gap-4 mt-10">
+
+        <input
+          type="email"
+          placeholder="Enter your email"
+          class="flex-1 px-6 py-4 rounded-xl text-black outline-none"
+        />
+
+        <button class="bg-orange-500 hover:bg-orange-600 px-8 py-4 rounded-xl font-semibold">
+          Subscribe
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="bg-gray-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="grid md:grid-cols-4 gap-10">
+
+        <div>
+          <h2 class="text-3xl font-bold text-orange-500">
+            Luxury Bites
+          </h2>
+
+          <p class="mt-4 text-gray-400">
+            Premium restaurant experience with luxury dining and online food ordering.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-bold">
+            Quick Links
+          </h3>
+
+          <ul class="mt-4 space-y-3 text-gray-400">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="{% url 'reservation'%}">Reservation</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-bold">
+            Contact
+          </h3>
+
+          <ul class="mt-4 space-y-3 text-gray-400">
+            <li>+977 9800000000</li>
+            <li>luxurybites@gmail.com</li>
+            <li>Kathmandu, Nepal</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-bold">
+            Follow Us
+          </h3>
+
+          <div class="flex gap-4 mt-4 text-2xl">
+
+            <a href="#" class="hover:text-orange-500">
+              <i class="fa-brands fa-facebook"></i>
+            </a>
+
+            <a href="#" class="hover:text-orange-500">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="#" class="hover:text-orange-500">
+              <i class="fa-brands fa-x-twitter"></i>
+            </a>
+
+            <a href="#" class="hover:text-orange-500">
+              <i class="fa-brands fa-youtube"></i>
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+
+      <div class="border-t border-gray-700 mt-12 pt-6 text-center text-gray-500">
+        © 2026 Luxury Bites. All Rights Reserved.
+      </div>
+
+    </div>
+  </footer>
+  {% if messages %}
+  {% for message in messages %}
+     <script>
+         alert('{{message}}')
+     </script>
+   {% endfor %}
+{% endif %}
+</body>
+</html>
